@@ -1,0 +1,138 @@
+{
+  "mixed": {
+    "groups": {
+      "a": [
+        "ACD"
+      ],
+      "b": [
+        "B",
+        "CD"
+      ]
+    },
+    "logs": [
+      "1 2",
+      "1"
+    ]
+  },
+  "both-import": {
+    "groups": {
+      "a": [
+        "ACD"
+      ],
+      "b": [
+        "BCD"
+      ]
+    },
+    "logs": [
+      "1 2",
+      "1"
+    ]
+  },
+  "one-runtime": {
+    "groups": {
+      "a": [
+        "A",
+        "CD"
+      ],
+      "b": [
+        "B",
+        "CD"
+      ]
+    },
+    "logs": [
+      "1 2",
+      "3"
+    ]
+  },
+  "diamond": {
+    "groups": {
+      "a": [
+        "ADLR"
+      ]
+    },
+    "logs": [
+      "1 2"
+    ]
+  },
+  "cut": {
+    "groups": {
+      "a": [
+        "AL",
+        "D",
+        "R"
+      ]
+    },
+    "logs": [
+      "1 2"
+    ]
+  },
+  "public": {
+    "groups": {
+      "a": [
+        "A",
+        "CD",
+        "E"
+      ],
+      "b": [
+        "B",
+        "CD",
+        "E"
+      ]
+    },
+    "logs": [
+      "1",
+      "1 2"
+    ]
+  },
+  "private": {
+    "groups": {
+      "a": [
+        "ACDE"
+      ],
+      "b": [
+        "B",
+        "CD",
+        "E"
+      ]
+    },
+    "logs": [
+      "1 2",
+      "1 2"
+    ]
+  },
+  "cycle": {
+    "groups": {
+      "a": [
+        "A",
+        "R",
+        "X",
+        "YZ"
+      ]
+    },
+    "logs": [
+      "XYZX YZXY"
+    ]
+  },
+  "cycle-joined": {
+    "groups": {
+      "a": [
+        "ARXYZ"
+      ]
+    },
+    "logs": [
+      "XYZX YZXY"
+    ]
+  },
+  "cycle-single": {
+    "groups": {
+      "a": [
+        "A",
+        "R",
+        "YXZ"
+      ]
+    },
+    "logs": [
+      "YZXY YZX"
+    ]
+  }
+}

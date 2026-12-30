@@ -1,0 +1,81 @@
+{
+  "fork": {
+    "groups": {
+      "a": [
+        "AL",
+        "CD",
+        "E",
+        "R",
+        "X",
+        "YZ"
+      ],
+      "b": [
+        "B",
+        "CD",
+        "E",
+        "X",
+        "YZ"
+      ],
+      "t": [
+        "TXYZ"
+      ]
+    },
+    "logs": [
+      "1XYZ 2XYZYZX",
+      "1XYZ 2XYZ",
+      "ZXY"
+    ]
+  },
+  "join": {
+    "groups": {
+      "a": [
+        "ACDELRXYZ"
+      ],
+      "b": [
+        "B",
+        "CD",
+        "EXYZ"
+      ],
+      "t": [
+        "TXYZ"
+      ]
+    },
+    "logs": [
+      "1XYZ 2XYZYZX",
+      "1XYZ 2XYZ",
+      "ZXY"
+    ]
+  },
+  "single": {
+    "groups": {
+      "a": [
+        "AL",
+        "CD",
+        "E",
+        "R",
+        "X",
+        "Y",
+        "Z"
+      ],
+      "b": [
+        "B",
+        "CD",
+        "E",
+        "X",
+        "Y",
+        "Z"
+      ],
+      "t": [
+        "T",
+        "X",
+        "Y",
+        "Z"
+      ]
+    },
+    "logs": [
+      "1XYZ 2XYZYZX",
+      "3XYZ 4XYZ",
+      "ZXY"
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+--- a/crates/rspack_plugin_javascript/src/plugin/module_concatenation_plugin/grouping/mod.rs
++++ b/crates/rspack_plugin_javascript/src/plugin/module_concatenation_plugin/grouping/mod.rs
+@@ -37,10 +37,20 @@
+     compilation,
+     candidates,
+   };
++  for (i,m) in candidates.modules.iter().enumerate() {
++    eprintln!("ID {i} {} {} {}",m.identifier,m.can_be_root,m.can_be_inner);
++  }
++  eprintln!("PART {:?}", candidates.partition_candidates);
+   let shared = analysis.shared_groups();
++  eprintln!("SHARED {:?} {:?}",shared.root_of,shared.members);
+   let scopes = RuntimeScopes::build(compilation, candidates, shared);
+   let importers = analysis.scoped_importers(&scopes);
++  for p in &scopes.partitions {
++    for scope in &p.scopes { eprintln!("SCOPE {} {} {}",p.module(),scope.vertex,scope.runtime.as_ref().as_str()); }
++  }
++  eprintln!("ROWS {:?}",importers);
+   let groups = Groups::resolve(compilation, candidates, &scopes, &importers);
++  eprintln!("FINAL {:?}",groups.owners);
+   drop(importers);
+   materialize(compilation, candidates, &scopes, groups)
+ }
+@@ -111,6 +121,7 @@
+     })
+     .collect();
+   result.sort_introsort_by_key(|group| group.root_module);
++  for g in &result {eprintln!("REPLACE {} {:?} {:?}",g.root_module,g.modules,g.replacement_chunks.as_ref().map(|s|s.len()));}
+   result
+ }
+ 
+--- a/crates/rspack_plugin_javascript/src/plugin/module_concatenation_plugin/grouping/importers.rs
++++ b/crates/rspack_plugin_javascript/src/plugin/module_concatenation_plugin/grouping/importers.rs
+@@ -75,6 +75,7 @@
+         parents
+       })
+       .collect();
++    eprintln!("LOCAL {:?}",rows);
+     let owners = assign_owners(&rows, &|vertex| {
+       self.candidates.modules[partition_candidates[vertex as usize] as usize].can_be_root
+     });
+--- a/crates/rspack_plugin_javascript/src/plugin/module_concatenation_plugin/grouping/boundaries.rs
++++ b/crates/rspack_plugin_javascript/src/plugin/module_concatenation_plugin/grouping/boundaries.rs
+@@ -41,6 +41,7 @@
+       if boundaries.is_empty() {
+         return groups;
+       }
++      eprintln!("SPLIT {:?} {:?}",groups.owners,boundaries);
+       groups.split_at(boundaries, importers, &can_host);
+     }
+   }
+@@ -159,6 +160,7 @@
+         affected.extend(members);
+       }
+     }
++    eprintln!("CLEAR {:?}",affected);
+     for &member in &affected {
+       self.owners[member as usize] = UNASSIGNED;
+     }
+--- a/crates/rspack_plugin_javascript/src/plugin/module_concatenation_plugin/grouping/ownership.rs
++++ b/crates/rspack_plugin_javascript/src/plugin/module_concatenation_plugin/grouping/ownership.rs
+@@ -28,15 +28,18 @@
+ ) {
+   // Preorder usually places importers first. Allocate DFS scratch space only
+   // if this linear pass encounters a forward reference or a cycle.
++  eprintln!("INIT {:?}",owners);
+   let mut first_unresolved = None;
+   for vertex in 0..importers.len() {
+     if !try_inherit_owner(vertex as Vertex, importers, owners, can_host) {
+       first_unresolved.get_or_insert(vertex);
+     }
++    eprintln!("VISIT {vertex} {:?}",owners);
+   }
+   let Some(start) = first_unresolved else {
+     return;
+   };
++  eprintln!("RETRY {start}");
+   resolve_components(start, importers, owners, can_host);
+ }
+ 
+@@ -98,6 +101,7 @@
+         discovery[v] = active.len() as u32;
+         low[v] = discovery[v];
+       }
++      eprintln!("DFS {v} {} {:?} {:?} {:?}", *next,active,active.iter().map(|i| low[*i as usize]).collect::<Vec<_>>(),owners);
+       if let Some(&p) = importers[v].get(*next as usize) {
+         *next += 1;
+         let importer = p as usize;
+@@ -119,7 +123,9 @@
+       }
+ 
+       let first = discovery[v] as usize - 1;
++      eprintln!("CLOSE {:?} {:?}",&active[first..],owners);
+       assign_component(&active[first..], importers, owners, can_host, &mut low);
++      eprintln!("DONE {:?}",owners);
+       active.truncate(first);
+     }
+   }
+@@ -285,5 +291,6 @@
+       }
+     }
+     owners[m as usize] = owner;
+-  }
+-}
++    eprintln!("DOM {m} {i} {} {} {} {owner}",parent[i],semi[i],dominator[i]);
++  }
++}

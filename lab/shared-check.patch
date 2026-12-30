@@ -1,0 +1,45 @@
+--- a/crates/rspack_plugin_javascript/src/plugin/module_concatenation_plugin/grouping/importers.rs
++++ b/crates/rspack_plugin_javascript/src/plugin/module_concatenation_plugin/grouping/importers.rs
+@@ -75,9 +75,11 @@
+         parents
+       })
+       .collect();
++    eprintln!("LOCAL {:?}",rows);
+     let owners = assign_owners(&rows, &|vertex| {
+       self.candidates.modules[partition_candidates[vertex as usize] as usize].can_be_root
+     });
++    eprintln!("LOCAL_OWNERS {:?}",owners);
+     for (&module, owner) in partition_candidates.iter().zip(owners) {
+       let root = partition_candidates[owner as usize];
+       if module != root {
+@@ -236,9 +238,22 @@
+       }
+       let dep = mg.dependency_by_id(&edge.dependency_id);
+       let (active, partial) = conditions.evaluate(compilation, runtime, edge, dep);
++      if let Placement::Shared(target) = placement
++        && let Some(origin) = edge.original_module_identifier
++        && let Some(other) = cg.try_get_module_chunks(&origin)
++      {
++        let mut per_runtime: Vec<_> = runtime.iter().map(|r| {
++          let spec = RuntimeSpec::from_iter([*r]);
++          let state = edge.active_state(mg,Some(&spec),&compilation.module_graph_cache_artifact,&compilation.build_module_graph_artifact.side_effects_state_artifact,&compilation.exports_info_artifact);
++          format!("{}={}",spec.as_str(), if state.is_true() { "on" } else if state.is_false() { "off" } else { "other" })
++        }).collect();
++        per_runtime.sort();
++        eprintln!("CHECK {origin} -> {id} active={} conditional={} partial={} same_chunks={} {}",active.is_true(),edge.conditional,partial,same_chunks(target,other),per_runtime.join(" "));
++      }
+       // The shared pass must prove equivalence before dropping a row.
+       // The scoped pass may accept a guarded use alongside an unconditional one.
+       if partial && (!active.is_true() || matches!(placement, Placement::Shared(_))) {
++        if matches!(placement, Placement::Shared(_)) { eprintln!("STOP {id} partial"); }
+         return VertexList::new();
+       }
+       if active.is_false() {
+@@ -273,6 +288,7 @@
+         Placement::Scoped(scopes, chunks) => scopes.importer_vertex(module, chunks, other),
+       };
+       let Some(parent) = parent else {
++        if matches!(placement, Placement::Shared(_)) { eprintln!("STOP {id} placement {origin}"); }
+         return VertexList::new();
+       };
+ 

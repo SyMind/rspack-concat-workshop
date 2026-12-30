@@ -1,0 +1,37 @@
+CASE fork
+CHECK R.js -> C.js active=true conditional=true partial=true same_chunks=false a=on b=off
+STOP C.js partial
+CHECK X.js -> Y.js active=false conditional=true partial=false same_chunks=true a=off b=off t=off
+CHECK R.js -> Y.js active=false conditional=true partial=false same_chunks=false a=off b=off t=off
+CHECK B.js -> E.js active=true conditional=false partial=false same_chunks=false a=on b=on
+CHECK C.js -> D.js active=false conditional=true partial=false same_chunks=true a=off b=off
+CHECK E.js -> X.js active=false conditional=true partial=false same_chunks=false a=off b=off t=off
+CHECK T.js -> Z.js active=true conditional=true partial=false same_chunks=false a=on b=on t=on
+STOP Z.js placement T.js
+CHECK C.js -> D.js active=true conditional=true partial=false same_chunks=true a=on b=on
+CHECK Z.js -> X.js active=false conditional=true partial=false same_chunks=true a=off b=off t=off
+CHECK E.js -> X.js active=true conditional=true partial=true same_chunks=false a=on b=on t=off
+STOP X.js partial
+CHECK X.js -> Y.js active=true conditional=true partial=false same_chunks=true a=on b=on t=on
+CHECK R.js -> Y.js active=true conditional=true partial=true same_chunks=false a=on b=off t=off
+STOP Y.js partial
+LOCAL [[], [0], [], [], [], []]
+LOCAL_OWNERS [0, 0, 2, 3, 4, 5]
+CASE join
+CHECK L.js -> C.js active=false conditional=true partial=false same_chunks=false a=off b=off
+CHECK R.js -> C.js active=true conditional=true partial=true same_chunks=false a=on b=off
+STOP C.js partial
+CHECK T.js -> Z.js active=false conditional=true partial=false same_chunks=false a=off b=off t=off
+CHECK R.js -> Y.js active=true conditional=true partial=true same_chunks=false a=on b=off t=off
+STOP Y.js partial
+CHECK E.js -> X.js active=true conditional=true partial=true same_chunks=false a=on b=on t=off
+STOP X.js partial
+CHECK Y.js -> Z.js active=false conditional=true partial=false same_chunks=true a=off b=off t=off
+CHECK B.js -> E.js active=true conditional=false partial=false same_chunks=false a=on b=on
+CHECK C.js -> D.js active=false conditional=true partial=false same_chunks=true a=off b=off
+CHECK C.js -> D.js active=true conditional=true partial=false same_chunks=true a=on b=on
+CHECK T.js -> Z.js active=true conditional=true partial=false same_chunks=false a=on b=on t=on
+STOP Z.js placement T.js
+LOCAL [[], [0], [], [], [], []]
+LOCAL_OWNERS [0, 0, 2, 3, 4, 5]
+CASE single

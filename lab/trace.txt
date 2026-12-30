@@ -1,0 +1,87 @@
+CASE mixed
+  ID 0 A.js root=true inner=false partition=false
+  ID 1 C.js root=true inner=true partition=true
+  ID 2 D.js root=true inner=true partition=true
+  LOCAL [1, 2] [[], [0]]
+  SHARED {2: 1}
+  SCOPE module 1 vertex 1 runtime "a"
+  SCOPE module 1 vertex 3 runtime "b"
+  ROWS [[], [0], [], []] OWNERS [0, 0, 2, 3]
+CASE both-import
+  ID 0 A.js root=true inner=false partition=false
+  ID 1 C.js root=true inner=true partition=true
+  ID 2 D.js root=true inner=true partition=true
+  ID 3 B.js root=true inner=false partition=false
+  LOCAL [1, 2] [[], [0]]
+  SHARED {2: 1}
+  SCOPE module 1 vertex 1 runtime "a"
+  SCOPE module 1 vertex 4 runtime "b"
+  ROWS [[], [0], [], [], [3]] OWNERS [0, 0, 2, 3, 3]
+CASE one-runtime
+  ID 0 A.js root=true inner=false partition=false
+  ID 1 C.js root=true inner=true partition=false
+  ID 2 D.js root=true inner=true partition=false
+  SHARED {}
+  ROWS [[], [], [1]] OWNERS [0, 1, 1]
+CASE diamond
+  ID 0 A.js root=true inner=false partition=false
+  ID 1 L.js root=true inner=true partition=false
+  ID 2 D.js root=true inner=true partition=false
+  ID 3 R.js root=true inner=true partition=false
+  SHARED {}
+  ROWS [[], [0], [3, 1], [0]] OWNERS [0, 0, 0, 0]
+CASE cut
+  ID 0 A.js root=true inner=false partition=false
+  ID 1 L.js root=true inner=true partition=false
+  ID 2 D.js root=true inner=true partition=false
+  ID 3 R.js root=true inner=true partition=false
+  SHARED {}
+  ROWS [[], [0], [1, 3], []] OWNERS [0, 0, 2, 3]
+CASE public
+  ID 0 C.js root=true inner=true partition=true
+  ID 1 D.js root=true inner=true partition=true
+  ID 2 E.js root=true inner=true partition=true
+  LOCAL [0, 1, 2] [[], [0], []]
+  SHARED {1: 0}
+  BEFORE [0, 1, 0, 3, 4] BOUNDARY [2]
+  SCOPE module 0 vertex 0 runtime "a"
+  SCOPE module 0 vertex 3 runtime "b"
+  SCOPE module 2 vertex 2 runtime "a"
+  SCOPE module 2 vertex 4 runtime "b"
+  ROWS [[], [], [0], [], []] OWNERS [0, 1, 2, 3, 4]
+CASE private
+  ID 0 A.js root=true inner=false partition=false
+  ID 1 C.js root=true inner=true partition=true
+  ID 2 D.js root=true inner=true partition=true
+  ID 3 E.js root=true inner=true partition=true
+  LOCAL [1, 2, 3] [[], [0], []]
+  SHARED {2: 1}
+  SCOPE module 1 vertex 1 runtime "a"
+  SCOPE module 1 vertex 4 runtime "b"
+  SCOPE module 3 vertex 3 runtime "a"
+  SCOPE module 3 vertex 5 runtime "b"
+  ROWS [[], [0], [], [1], [], []] OWNERS [0, 0, 2, 0, 4, 5]
+CASE cycle
+  ID 0 A.js root=true inner=false partition=false
+  ID 1 X.js root=true inner=true partition=false
+  ID 2 Y.js root=true inner=true partition=false
+  ID 3 Z.js root=true inner=true partition=false
+  ID 4 R.js root=true inner=true partition=false
+  SHARED {}
+  ROWS [[], [3, 0], [1, 4], [2], []] OWNERS [0, 1, 2, 2, 4]
+CASE cycle-joined
+  ID 0 A.js root=true inner=false partition=false
+  ID 1 X.js root=true inner=true partition=false
+  ID 2 Y.js root=true inner=true partition=false
+  ID 3 Z.js root=true inner=true partition=false
+  ID 4 R.js root=true inner=true partition=false
+  SHARED {}
+  ROWS [[], [3, 0], [1, 4], [2], [0]] OWNERS [0, 0, 0, 0, 0]
+CASE cycle-single
+  ID 0 A.js root=true inner=false partition=false
+  ID 1 Y.js root=true inner=true partition=false
+  ID 2 Z.js root=true inner=true partition=false
+  ID 3 X.js root=true inner=true partition=false
+  ID 4 R.js root=true inner=true partition=false
+  SHARED {}
+  ROWS [[], [3, 4, 0], [1], [2], []] OWNERS [0, 1, 1, 1, 4]
