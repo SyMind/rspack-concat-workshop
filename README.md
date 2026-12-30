@@ -14,6 +14,8 @@ L 和 R 共用 C 里的计数器。只把 A 对 R 的引用从 `import` 改成 `
 
 ## 打开教程
 
+**[在线阅读交互教程](https://symind.github.io/rspack-concat-workshop/)**
+
 [下载 ZIP](https://github.com/SyMind/rspack-concat-workshop/archive/refs/heads/main.zip)，解压后用浏览器打开 `index.html`。网页可以离线使用，无需安装依赖。
 
 1. 在菱形图中逐步计算 `owner`，切换导入方式，观察 C 的归属。
